@@ -1,10 +1,10 @@
 class Vectorwarp < Formula
   desc "Passive-radar settings and processor application"
   homepage "https://github.com/mickeyslaven/blah2-VectorWarp"
-  url "https://github.com/mickeyslaven/blah2-VectorWarp/archive/d994b791382e7c67e5d7f060c2a4cf8518e410fa.tar.gz"
-  sha256 "11055f91245569541ccb5ad7c96a71602379b794108a26b77616502ff2808979"
-  version "0.1.39"
-  revision 1369
+  url "https://github.com/mickeyslaven/blah2-VectorWarp/archive/61e39a0ddc0a1c6abf1aed53a8817f6c1fe0b09f.tar.gz"
+  sha256 "aeb4041b437d9c7ae9c3a86200871ada9ca28e8b7f0e7032cd18043a50d3937c"
+  version "0.1.48"
+  revision 1385
   license "MIT"
 
   depends_on :macos
@@ -55,7 +55,7 @@ class Vectorwarp < Formula
            "--output-dir", "#{libexec}"
     (libexec/"runtime").install node_runtime => "node"
     (libexec/"BUILD-RECEIPT.json").write JSON.generate({
-      schema: 1, version: version.to_s, sourceCommit: "d994b791382e7c67e5d7f060c2a4cf8518e410fa", package: "homebrew"
+      schema: 1, version: version.to_s, sourceCommit: "61e39a0ddc0a1c6abf1aed53a8817f6c1fe0b09f", package: "homebrew"
     }) + "\n"
     bin.install_symlink libexec/"script/vectorwarp-macos" => "vectorwarp"
     # Keep the Kraken-specific driver private to its companion formula.
@@ -99,6 +99,8 @@ class Vectorwarp < Formula
     end
     assert_predicate libexec/"bin/blah2-gpu-worker", :executable?
     assert_predicate libexec/"bin/blah2-gpu-vulkan.so", :file?
+    assert_predicate libexec/"bin/blah2-gpu-wideband-vulkan.so", :file?
+    assert_predicate libexec/"bin/blah2-gpu-resident-vulkan.so", :file?
     assert_predicate libexec/"receiver-source/rspduo/kit.json", :file?
     assert_predicate libexec/"bin/heimdall", :executable?
     kraken = Formula["mickeyslaven/vectorwarp/vectorwarp-heimdall"].opt_libexec
