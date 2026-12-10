@@ -1,13 +1,14 @@
 class Vectorwarp < Formula
   desc "Passive-radar settings and processor application"
   homepage "https://github.com/mickeyslaven/blah2-VectorWarp"
-  url "https://github.com/mickeyslaven/blah2-VectorWarp/archive/bda5e48c520b50e0116e4a5279cd80f8c4b088bf.tar.gz"
-  sha256 "f7e9238a074d663979f13d3c8e8320b184040c7dcd45e462bee07fb7f8dac62c"
-  version "0.1.49"
-  revision 1415
+  url "https://github.com/mickeyslaven/blah2-VectorWarp/archive/1da11f298cfd4a0b39b8f7ea7ccf7cdc3c3d8fa7.tar.gz"
+  sha256 "bfb49ceeeec176927b74d355ab2b668ee7c7c43ddc430414f9877f94ff645e70"
+  version "0.1.50"
+  revision 1422
   license "MIT"
 
   depends_on :macos
+  depends_on arch: :arm64
   depends_on "cmake" => :build
   depends_on "ninja" => :build
   depends_on "python@3.12"
@@ -33,14 +34,8 @@ class Vectorwarp < Formula
 
   resource "node-runtime" do
     version "24.22.1"
-    on_arm do
-      url "https://nodejs.org/dist/v24.22.1/node-v24.22.1-darwin-arm64.tar.gz"
-      sha256 "89c682593d76cd44233fa53b1563264e7de9cbb189cad169135c5b4fadfbc0a7"
-    end
-    on_intel do
-      url "https://nodejs.org/dist/v24.22.1/node-v24.22.1-darwin-x64.tar.gz"
-      sha256 "d132557e7ee2b85af08b0c8c34338e65c6430f2238d01f727728ef42dc83b035"
-    end
+    url "https://nodejs.org/dist/v24.22.1/node-v24.22.1-darwin-arm64.tar.gz"
+    sha256 "89c682593d76cd44233fa53b1563264e7de9cbb189cad169135c5b4fadfbc0a7"
   end
 
   def install
@@ -55,7 +50,7 @@ class Vectorwarp < Formula
            "--output-dir", "#{libexec}"
     (libexec/"runtime").install node_runtime => "node"
     (libexec/"BUILD-RECEIPT.json").write JSON.generate({
-      schema: 1, version: version.to_s, sourceCommit: "bda5e48c520b50e0116e4a5279cd80f8c4b088bf", package: "homebrew"
+      schema: 1, version: version.to_s, sourceCommit: "1da11f298cfd4a0b39b8f7ea7ccf7cdc3c3d8fa7", package: "homebrew"
     }) + "\n"
     bin.install_symlink libexec/"script/vectorwarp-macos" => "vectorwarp"
     # Keep the Kraken-specific driver private to its companion formula.
