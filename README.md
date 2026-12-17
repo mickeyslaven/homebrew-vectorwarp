@@ -1,10 +1,10 @@
 # VectorWarp Homebrew tap
 
-Generated from immutable main commit `6efea84fc8635ce1560ee48e01e8f7479ad01a4c`, with version `0.1.57` and
-Homebrew revision `1447`. Source SHA-256:
+Generated from immutable main commit `653d9d3ff8fa5b1dd670335f9ffb709d4eb3fa9e`, with version `0.1.58` and
+Homebrew revision `1450`. Source SHA-256:
 
 ```
-8ac82026b7e53b75b462aaff827cbf48792049e231d9950d6209342eb3d5bf9f
+fc6a12c9ccdb7b8082607f43e2512b18043f16bf4eb6a4b293bfc772eb8ed3a9
 ```
 
 The main-branch publishing workflow builds and tests both formulas on Apple
