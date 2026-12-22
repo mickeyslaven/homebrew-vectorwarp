@@ -1,10 +1,10 @@
 class Vectorwarp < Formula
   desc "Passive-radar settings and processor application"
   homepage "https://github.com/mickeyslaven/blah2-VectorWarp"
-  url "https://github.com/mickeyslaven/blah2-VectorWarp/archive/9c9f276eb1e8010f893b0dd787cec45c1a1b6703.tar.gz"
-  sha256 "7c4b63c8c11d8c3d0ea79181ad0963df31fb156d464f04370f076d22ebe201c5"
-  version "0.1.61"
-  revision 1458
+  url "https://github.com/mickeyslaven/blah2-VectorWarp/archive/5e9debfed16a87d93ee41c655bf0b55cc09217d3.tar.gz"
+  sha256 "0604e0745a6b228b1aa35a2705903a0c9a5a48e8281957b3d01db98ee6994dee"
+  version "0.1.62"
+  revision 1462
   license "MIT"
 
   depends_on :macos
@@ -21,6 +21,7 @@ class Vectorwarp < Formula
   depends_on "pkgconf" => :build
   depends_on "uhd"
   depends_on "hackrf"
+  depends_on "zeromq"
   depends_on "mickeyslaven/vectorwarp/vectorwarp-heimdall"
   depends_on "vulkan-headers" => :build
   depends_on "vulkan-loader"
@@ -50,7 +51,7 @@ class Vectorwarp < Formula
            "--output-dir", "#{libexec}"
     (libexec/"runtime").install node_runtime => "node"
     (libexec/"BUILD-RECEIPT.json").write JSON.generate({
-      schema: 1, version: version.to_s, sourceCommit: "9c9f276eb1e8010f893b0dd787cec45c1a1b6703", package: "homebrew"
+      schema: 1, version: version.to_s, sourceCommit: "5e9debfed16a87d93ee41c655bf0b55cc09217d3", package: "homebrew"
     }) + "\n"
     bin.install_symlink libexec/"script/vectorwarp-macos" => "vectorwarp"
     # Keep the Kraken-specific driver private to its companion formula.
@@ -87,7 +88,7 @@ class Vectorwarp < Formula
     assert_equal "v24.22.1", shell_output("#{libexec}/runtime/node/bin/node --version").strip
     status = JSON.parse(shell_output("#{libexec}/bin/blah2 --receiver-status"))
     assert_equal false, status.fetch("hardwareProbed")
-    %w[Usrp HackRF].each do |name|
+    %w[Usrp HackRF NetworkIQ].each do |name|
       receiver = status.fetch("receivers").find { |item| item.fetch("receiver") == name }
       assert_equal true, receiver.fetch("compiled")
       assert_equal true, receiver.fetch("moduleLoadable")

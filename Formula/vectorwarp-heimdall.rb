@@ -4,10 +4,10 @@
 class VectorwarpHeimdall < Formula
   desc "Native KrakenSDR controller for VectorWarp"
   homepage "https://github.com/krakenrf/krakensdr_suite"
-  url "https://github.com/mickeyslaven/blah2-VectorWarp/archive/9c9f276eb1e8010f893b0dd787cec45c1a1b6703.tar.gz"
-  sha256 "7c4b63c8c11d8c3d0ea79181ad0963df31fb156d464f04370f076d22ebe201c5"
-  version "0.1.61"
-  revision 1458
+  url "https://github.com/mickeyslaven/blah2-VectorWarp/archive/5e9debfed16a87d93ee41c655bf0b55cc09217d3.tar.gz"
+  sha256 "0604e0745a6b228b1aa35a2705903a0c9a5a48e8281957b3d01db98ee6994dee"
+  version "0.1.62"
+  revision 1462
 
   depends_on :macos
   depends_on arch: :arm64
