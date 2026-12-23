@@ -1,12 +1,12 @@
 {
   "files": {
-    "Formula/vectorwarp-heimdall.rb": "28b13eb479dcf77400398fa1a3f35bf62ac3145ec5e98872534b3003c2180a1d",
-    "Formula/vectorwarp.rb": "64afdfa4837a2ef8033528bce80574b24f0fba5fa7b16dc885bcaf1c4052966c",
-    "README.md": "6787f731d101ebfd22299d1e4b8183481cf68e35165090c553bf85b4b66fd8f9"
+    "Formula/vectorwarp-heimdall.rb": "31e8fdb5ac84a8782c7f1173524458603a0f12bad3e30ee12b5bfb3dc5ab2231",
+    "Formula/vectorwarp.rb": "75a96d898f244f40b1969048065ca5a8af797e0fed4b656370507896121776f4",
+    "README.md": "c42f47022c332799637a4e89a39d11e057f4067ab586b19fc7ffe1970211c475"
   },
-  "revision": 1462,
-  "source_commit": "5e9debfed16a87d93ee41c655bf0b55cc09217d3",
-  "source_sha256": "0604e0745a6b228b1aa35a2705903a0c9a5a48e8281957b3d01db98ee6994dee",
-  "source_url": "https://github.com/mickeyslaven/blah2-VectorWarp/archive/5e9debfed16a87d93ee41c655bf0b55cc09217d3.tar.gz",
-  "version": "0.1.62"
+  "revision": 1465,
+  "source_commit": "54d5bc53d3d2fc10d6add5858bcdb59999f2b9ab",
+  "source_sha256": "beec94fa309014f2c84fb742dab93394dcfc183a9af18718bbc3583c21844dea",
+  "source_url": "https://github.com/mickeyslaven/blah2-VectorWarp/archive/54d5bc53d3d2fc10d6add5858bcdb59999f2b9ab.tar.gz",
+  "version": "0.1.63"
 }
