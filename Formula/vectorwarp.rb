@@ -1,10 +1,10 @@
 class Vectorwarp < Formula
   desc "Passive-radar settings and processor application"
   homepage "https://github.com/mickeyslaven/blah2-VectorWarp"
-  url "https://github.com/mickeyslaven/blah2-VectorWarp/archive/cc7a28279ab5eda4608e00c2da128ce3610db40f.tar.gz"
-  sha256 "8d48bec5a964665aa94e0b3762c444b1bd3b0ffcf4c45cebbc6bb39d0698efd2"
-  version "0.1.67"
-  revision 1475
+  url "https://github.com/mickeyslaven/blah2-VectorWarp/archive/51eb25998a381b8c39dc8fe6286537ab723d2493.tar.gz"
+  sha256 "e518c19868a9912ba1cfe58eeb7adb9c791ddf789aee41a4b718ca957018a08a"
+  version "0.1.68"
+  revision 1478
   license "MIT"
 
   depends_on :macos
@@ -51,7 +51,7 @@ class Vectorwarp < Formula
            "--output-dir", "#{libexec}"
     (libexec/"runtime").install node_runtime => "node"
     (libexec/"BUILD-RECEIPT.json").write JSON.generate({
-      schema: 1, version: version.to_s, sourceCommit: "cc7a28279ab5eda4608e00c2da128ce3610db40f", package: "homebrew"
+      schema: 1, version: version.to_s, sourceCommit: "51eb25998a381b8c39dc8fe6286537ab723d2493", package: "homebrew"
     }) + "\n"
     bin.install_symlink libexec/"script/vectorwarp-macos" => "vectorwarp"
     # Keep the Kraken-specific driver private to its companion formula.
